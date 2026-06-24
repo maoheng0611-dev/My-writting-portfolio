@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>罗茂亨 — 时尚产业编辑 / 记者</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #F8F7F4;
+  --white: #FFFFFF;
+  --text: #1A1A1A;
+  --muted: #888;
+  --border: #E5DFD7;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 6px 24px rgba(0,0,0,0.09);
+  --radius: 12px;
+  --max-w: 1100px;
+}
+
+body {
+  font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+.header {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 72px 32px 56px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-name {
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  margin-bottom: 20px;
+}
+
+.header-bio {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.header-role {
+  display: inline;
+  color: var(--text);
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+/* ── MAIN ── */
+.main {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px 96px;
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 52px;
+  margin-bottom: 22px;
+}
+
+/* ── FEATURED GRID ── */
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, auto);
+  gap: 14px;
+}
+
+.featured-hero {
+  grid-row: span 3;
+  padding: 32px !important;
+}
+
+.featured-hero .card-title {
+  font-size: 22px !important;
+  line-height: 1.35 !important;
+}
+
+.featured-hero .card-summary {
+  -webkit-line-clamp: 7 !important;
+  font-size: 14px !important;
+}
+
+/* ── CARDS ── */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 22px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  gap: 10px;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: #CFC9BF;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── TAGS ── */
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.tag-市场分析  { background: #EFEFEF; color: #333; }
+.tag-品牌与活动 { background: #EDE9FB; color: #5C4EBD; }
+.tag-行业报道  { background: #E7EFFE; color: #2558E8; }
+.tag-专题研究  { background: #FEF3E2; color: #A85700; }
+.tag-社媒内容  { background: #FEE8EC; color: #D91A35; }
+
+/* ── PLATFORM DOT ── */
+.platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.platform::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.platform-wechat::before { background: #07C160; }
+.platform-site::before   { background: #9CA3AF; }
+.platform-xhs::before    { background: #FF2442; }
+
+/* ── CARD CONTENT ── */
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.card-summary {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.7;
+  flex: 1;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.card-cta {
+  font-size: 12px;
+  color: #AAA;
+  margin-top: 2px;
+}
+
+.card-cta::after { content: ' ↗'; }
+
+/* ── DIVIDER ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+}
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 24px 0 20px;
+}
+
+.filter-btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.filter-btn.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.filter-count {
+  font-size: 11px;
+  opacity: 0.55;
+  margin-left: 2px;
+}
+
+/* ── ARTICLES GRID ── */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 32px 24px;
+  border-top: 1px solid var(--border);
+  max-width: var(--max-w);
+  margin: 0 auto;
+  letter-spacing: 0.03em;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  .articles-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .header { padding: 48px 20px 40px; }
+  .main { padding: 0 20px 60px; }
+  .featured-grid { grid-template-columns: 1fr; }
+  .featured-hero { grid-row: span 1; padding: 22px !important; }
+  .featured-hero .card-title { font-size: 18px !important; }
+  .articles-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <h1 class="header-name">罗茂亨</h1>
+  <p class="header-bio">
+    <span class="header-role">时尚产业编辑 / 记者</span>
+    关注大时尚领域，包括奢侈品、美妆、珠宝腕表、运动鞋服、零售地产及生活方式等
+  </p>
+</header>
+
+<main class="main">
+
+  <p class="section-label">精选作品</p>
+
+  <div class="featured-grid">
+
+    <a href="https://mp.weixin.qq.com/s/PFTeBjOtxWmi3beqD_NUgQ" target="_blank" rel="noopener" class="card featured-hero">
+      <img src="prada-ss27.jpg" alt="Prada SS27 Menswear Show" style="width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:4px;">
+      <div class="card-meta">
+        <span class="tag tag-品牌与活动">时尚评论</span>
+        <span class="platform platform-wechat">公众号</span>
+      </div>
+      <div class="card-title">"Hedi revival"在Prada？</div>
+      <div class="card-summary">Prada发布2027春夏男装系列仅数小时后，Hedi Slimane便在个人Instagram上发布了十余张历史档案图片。看客们心领神会地听到了他藏在帖子画外音里的婉转喊话。但真正懂时尚或者资深的评论人，从这出戏里看到的却是另外一个更有时代纵深感和未来趋势预告感的故事。</div>
+      <div class="card-cta">阅读全文</div>
+    </a>
+
+    <a href="https://mp.weixin.qq.com/s/DbdZQxoeu-ptNI7GBu0smQ" target="_blank" rel="noopener" class="card">
+      <div class="card-meta">
+        <span class="tag tag-市场分析">市场分析</span>
+        <span class="platform platform-wechat">公众号</span>
+      </div>
+      <div class="card-title">LVMH财报里的冰与火：中国市场回暖，但春天还没来</div>
+      <div class="card-summary">LVMH集团2025年全年业绩财报深度解析，中国市场回暖信号与整体谨慎情绪之间的张力。</div>
+      <div class="card-cta">阅读全文</div>
+    </a>
+
+    <a href="https://mp.weixin.qq.com/s/4gYzoiQpFwDK6CrIfgWoPw" target="_blank" rel="noopener" class="card">
+      <div class="card-meta">
+        <span class="tag tag-品牌与活动">品牌与活动</span>
+        <span class="platform platform-wechat">公众号</span>
+      </div>
+      <div class="card-title">Chanel的杭州大秀是一场怎样的"品牌文化课"？</div>
+      <div class="card-summary">暌违十五年，Chanel再次来到中国，在杭州举办2024/25高级手工坊系列大秀。</div>
+      <div class="card-cta">阅读全文</div>
+    </a>
+
+    <a href="https://mp.weixin.qq.com/s/5LCOC-qpB63cShnJlQ35Mw" target="_blank" rel="noopener" class="card">
+      <div class="card-meta">
+        <span class="tag tag-品牌与活动">品牌与活动</span>
+        <span class="platform platform-wechat">公众号</span>
+      </div>
+      <div class="card-title">始祖鸟总能给品牌们"上一课"</div>
+      <div class="card-summary">携手艺术家蔡国强，在海拔5500米的喜马拉雅山脉实施大型烟火艺术项目《升龙》。</div>
+      <div class="card-cta">阅读全文</div>
+    </a>
+
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-label" style="margin-top:36px">全部作品</p>
+
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-cat="全部">全部</button>
+    <button class="filter-btn" data-cat="市场分析">市场分析</button>
+    <button class="filter-btn" data-cat="品牌与活动">品牌与活动</button>
+    <button class="filter-btn" data-cat="行业报道">行业报道</button>
+    <button class="filter-btn" data-cat="专题研究">专题研究</button>
+    <button class="filter-btn" data-cat="社媒内容">社媒内容</button>
+  </div>
+
+  <div id="grid" class="articles-grid"></div>
+
+</main>
+
+<footer class="footer">罗茂亨 &nbsp;·&nbsp; 时尚产业编辑 / 记者</footer>
+
+<script>
+const ARTICLES = [
+  // 市场分析
+  { cat:'市场分析', plat:'wechat', platLabel:'公众号',
+    title:'LVMH财报里的冰与火：中国市场回暖，但春天还没来',
+    summary:'LVMH集团2025年全年业绩财报深度解析，中国市场回暖信号与行业整体谨慎情绪之间的张力。',
+    url:'https://mp.weixin.qq.com/s/DbdZQxoeu-ptNI7GBu0smQ' },
+  { cat:'市场分析', plat:'wechat', platLabel:'公众号',
+    title:'消费者再不买账，都拦不住Bernard Arnault继续"乐观"',
+    summary:'LVMH集团2025年上半年财报解析，增长放缓背景下集团掌舵人的战略定力。',
+    url:'https://mp.weixin.qq.com/s/a_NpSBx5q7SFpm4wjZOu5w' },
+  { cat:'市场分析', plat:'wechat', platLabel:'公众号',
+    title:'财报结果大好但股价应声而跌……亚玛芬遇到了什么问题？',
+    summary:'亚玛芬体育2025财年营收同比大涨27%至65.7亿美元，但股价在财报发布后下跌超5%。投资者的期待正在从"能涨多快"切换到"能多稳地继续赚钱"。',
+    url:'https://mp.weixin.qq.com/s/SmSRzugtuN91HvdT3hDQtg' },
+  { cat:'市场分析', plat:'wechat', platLabel:'公众号',
+    title:'"更坏的日子"还在后头？',
+    summary:'贝恩大幅下调全球奢侈品市场全年收入预测，预计今年全球奢侈品销售额将同比下降2%至5%，此前的预计则是增长4%。',
+    url:'https://mp.weixin.qq.com/s/lcS9w_FUKamVx82oGXjLTA' },
+  { cat:'市场分析', plat:'wechat', platLabel:'公众号',
+    title:'天气很温暖，消费者很冷静，"羽绒服大厂们"这个冬天还好吗？',
+    summary:'天气偏暖叠加市场偏冷的双重压力下，羽绒服大厂们上演了几家欢乐几家愁。',
+    url:'https://mp.weixin.qq.com/s/GYTPz-5jtU4qiAhNjlJMzg' },
+  { cat:'市场分析', plat:'wechat', platLabel:'公众号',
+    title:'"意大利版LVMH"又变成有可能了？',
+    summary:'Prada集团家族继承人Lorenzo Bertelli表示，完成收购Versace后将考虑更多并购，不排除对Armani的潜在可能。',
+    url:'https://mp.weixin.qq.com/s/08OVJeHZJdI2SwOTLOZaWw' },
+  { cat:'市场分析', plat:'wechat', platLabel:'公众号',
+    title:'据传：那些"中国大买家"正乘着七彩祥云而来',
+    summary:'加拿大鹅控股股东贝恩资本收到博裕资本等机构的私有化口头报价，潜在买家还包括波司登及安踏联合财团。',
+    url:'https://mp.weixin.qq.com/s/jw2iE45wj2j1ulKsQoQ-ug' },
+  { cat:'市场分析', plat:'site', platLabel:'网站',
+    title:'联合利华剥离食品业务，聚焦美容、健康和家居护理',
+    summary:'联合利华以12亿美元收购营养补充品公司Grüns，并将食品业务融入麦克科密克，战略聚焦HPC业务。',
+    url:'https://cn.concall.com/article/detail/article_id/5094' },
+  { cat:'市场分析', plat:'site', platLabel:'网站',
+    title:'巴克莱上调欧洲奢侈品股至"增持"评级',
+    summary:'巴克莱对欧洲奢侈品板块的最新评级调整及市场前景研判。',
+    url:'https://cn.concall.com/article/detail/article_id/5484' },
+  { cat:'市场分析', plat:'site', platLabel:'网站',
+    title:'雅诗兰黛集团CEO谈未来战略：收购与孵化并行',
+    summary:'雅诗兰黛集团CEO阐述新战略方向，外延收购与内部孵化两条线同步推进增长。',
+    url:'https://cn.concall.com/article/detail/article_id/4830' },
+
+  // 品牌与活动
+  { cat:'品牌与活动', plat:'wechat', platLabel:'公众号',
+    title:'"Hedi revival"在Prada？',
+    summary:'Prada发布2027春夏男装系列后数小时，Hedi Slimane便在Instagram发布历史档案图。从这出戏里，资深评论人看到的是一个更有时代纵深感的故事。',
+    url:'https://mp.weixin.qq.com/s/PFTeBjOtxWmi3beqD_NUgQ' },
+  { cat:'品牌与活动', plat:'wechat', platLabel:'公众号',
+    title:'始祖鸟总能给品牌们"上一课"',
+    summary:'始祖鸟携手艺术家蔡国强，在海拔约5500米的喜马拉雅山脉实施大型烟火艺术项目《升龙》，一次将品牌精神具象化的教科书式营销。',
+    url:'https://mp.weixin.qq.com/s/5LCOC-qpB63cShnJlQ35Mw' },
+  { cat:'品牌与活动', plat:'wechat', platLabel:'公众号',
+    title:'一场米兰大秀，只是李宁新奥运故事的华丽开篇',
+    summary:'李宁在米兰时装周发布2026秋冬系列，将专业运动精神、奥运文化资产与时尚表达融合成完整的文化叙事体系。',
+    url:'https://mp.weixin.qq.com/s/p2rDcACjbpISTusffvcPsQ' },
+  { cat:'品牌与活动', plat:'wechat', platLabel:'公众号',
+    title:'Chanel的杭州大秀是一场怎样的"品牌文化课"？',
+    summary:'暌违十五年，Chanel再次来到中国，在杭州举办2024/25高级手工坊系列大秀。一次品牌与在地文化的深度对话。',
+    url:'https://mp.weixin.qq.com/s/4gYzoiQpFwDK6CrIfgWoPw' },
+  { cat:'品牌与活动', plat:'wechat', platLabel:'公众号',
+    title:'嘉柏丽尔·香奈儿空间：一个奢侈品牌与当代文化良性共生的实践样本',
+    summary:'上海当代艺术博物馆"嘉柏丽尔·香奈儿空间"正式向公众开放，奢侈品牌与公共文化机构合作的优秀样本。',
+    url:'https://mp.weixin.qq.com/s/YMXpYGBIwBlm0FUxq8xKuQ' },
+
+  // 行业报道
+  { cat:'行业报道', plat:'wechat', platLabel:'公众号',
+    title:'你收到Dior的短信了吗？',
+    summary:'海量中国消费者陆续收到Dior数据泄露通知短信，一次品牌危机处理的观察与分析。',
+    url:'https://mp.weixin.qq.com/s/6F_NUqYgzvxBEut89GEkyg' },
+  { cat:'行业报道', plat:'wechat', platLabel:'公众号',
+    title:'宜家中国一次不轻松但必要的转身',
+    summary:'宜家宣布关闭位于上海、广州、天津等地的7家中国商场。充满壮士断腕的悲壮，也让"宜家卖不动了"的质疑再次扩大。',
+    url:'https://mp.weixin.qq.com/s/OyP1hgOx9RUcMCqr8tXDGA' },
+  { cat:'行业报道', plat:'wechat', platLabel:'公众号',
+    title:'京沪两地机场免税商大洗牌',
+    summary:'中国免税在三座机场中拿下最热门地点，行业格局重塑的观察与分析。',
+    url:'https://mp.weixin.qq.com/s/02gTkjelA1lg7wqsejWT1A' },
+  { cat:'行业报道', plat:'wechat', platLabel:'公众号',
+    title:'开云找到了它的Mr.Right？',
+    summary:'开云集团宣布雷诺集团CEO Luca de Meo将接任集团新CEO，François-Henri Pinault转任董事会非执行主席。',
+    url:'https://mp.weixin.qq.com/s/H3XSsmA2EBIZn889c1baCA' },
+  { cat:'行业报道', plat:'wechat', platLabel:'公众号',
+    title:'通过FEEL HOUSE，UGG到底想讲一个什么故事？',
+    summary:'UGG在曼哈顿开设"FEEL HOUSE"品牌体验空间，对话UGG全球营销副总裁Carole Diarra。',
+    url:'https://mp.weixin.qq.com/s/-wQwKWQfhQDRZks7upNQEA' },
+  { cat:'行业报道', plat:'site', platLabel:'网站',
+    title:'"国货第一底妆"blank me半分一申请破产',
+    summary:'曾被誉为"国货第一底妆"的blank me半分一申请破产，国货美妆行业的警示。',
+    url:'https://cn.concall.com/article/detail/article_id/5391' },
+  { cat:'行业报道', plat:'site', platLabel:'网站',
+    title:'餐饮品牌COMMUNE幻师将赴港上市',
+    summary:'生活方式餐饮品牌COMMUNE幻师宣布赴港IPO计划。',
+    url:'https://cn.concall.com/article/detail/article_id/4647' },
+  { cat:'行业报道', plat:'site', platLabel:'网站',
+    title:'瑞幸考虑竞购蓝瓶咖啡后股价暴跌',
+    summary:'瑞幸竞购蓝瓶咖啡的传闻引发股价暴跌，市场对中国咖啡品牌出海战略的分歧。',
+    url:'https://cn.concall.com/article/detail/article_id/4539' },
+  { cat:'行业报道', plat:'site', platLabel:'网站',
+    title:'安踏入股Puma，成最大单一股东',
+    summary:'安踏集团入股Puma成为最大单一股东，中国运动品牌全球化战略的重要布局。',
+    url:'https://cn.concall.com/article/detail/article_id/4727' },
+
+  // 专题研究
+  { cat:'专题研究', plat:'wechat', platLabel:'公众号',
+    title:'Beauty+ | 深度：中国美妆市场又行了，但不再容忍路径依赖',
+    summary:'2026年初美妆趋势分析，中国美妆市场复苏背景下的结构性变化与新机遇。',
+    url:'https://mp.weixin.qq.com/s/bM8Dzlykysi07ONAPtX87w' },
+  { cat:'专题研究', plat:'wechat', platLabel:'公众号',
+    title:'山下有松能在香氛赛道复制成功？',
+    summary:'山下有松正式发布全新香氛线"Songmont香氛"。从包袋到香氛，跨赛道扩张的逻辑与挑战。',
+    url:'https://mp.weixin.qq.com/s/cjE69K276K6BVi2ROjSrzw' },
+  { cat:'专题研究', plat:'wechat', platLabel:'公众号',
+    title:'硬奢专刊·记录｜2025那些让我们起立鼓掌的展览',
+    summary:'2025年硬奢品牌并没有集体"隐身"，而是以更具导向型的方式密集走向公众，举办各类主题展览。',
+    url:'https://mp.weixin.qq.com/s/JCJf06Dom9mwTYgmyZAlDg' },
+  { cat:'专题研究', plat:'wechat', platLabel:'公众号',
+    title:'再造一个老铺黄金',
+    summary:'高端黄金珠宝品牌"寶蘭"完成亿元级A轮融资，开云、挑战者创投、顺为资本同框出现，三个资本有意联手再造高端黄金赛道标杆。',
+    url:'https://mp.weixin.qq.com/s/a5yrx86KP1h2JKc1N9sLPQ' },
+  { cat:'专题研究', plat:'wechat', platLabel:'公众号',
+    title:'2025"钟表与奇迹"：让世界看到"时间的韧性"',
+    summary:'2025年日内瓦高级钟表展专题报道，在行业下行周期中顶级钟表品牌如何以创作与叙事重申价值。',
+    url:'https://mp.weixin.qq.com/s/tkHNB4rksRkmFRo5pOr71A' },
+  { cat:'专题研究', plat:'site', platLabel:'网站',
+    title:'2025"钟表与奇迹"完整专题',
+    summary:'日内瓦高级钟表展2025年完整专题报道合集。',
+    url:'https://cn.concall.com/channel/index/channel_id/45' },
+  { cat:'专题研究', plat:'site', platLabel:'网站',
+    title:'2026"钟表与奇迹"完整专题',
+    summary:'日内瓦高级钟表展2026年完整专题报道合集。',
+    url:'https://cn.concall.com/channel/index/channel_id/49' },
+  { cat:'专题研究', plat:'site', platLabel:'网站',
+    title:'2026年进博会专题',
+    summary:'2026年中国国际进口博览会完整专题报道合集。',
+    url:'https://cn.concall.com/channel/index/channel_id/47' },
+
+  // 社媒内容
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'LVMH成巴黎奥运会赞助商，将赞助近12亿元',
+    summary:'奥运赞助背后的品牌战略：LVMH为何选择全面押注2024巴黎奥运会？',
+    url:'https://www.xiaohongshu.com/explore/64bf912a000000000b0292c4?xsec_token=ABJTFnbkUvkv7uIgCRaPrOIb3SzQXVvC5mE6g85pk4DTk=&xsec_source=pc_user' },
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'芭比全球热潮，有哪些品牌赶上了？',
+    summary:'芭比电影掀起全球粉红热潮，盘点那些成功借势的品牌联名与营销案例。',
+    url:'https://www.xiaohongshu.com/explore/64b9c808000000001201d5ba?xsec_token=AB5hoztfVWzrbrLitR14u4-rOzg0U58jPr4wQCVoxTI6o=&xsec_source=pc_user' },
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'不再提倡打卡拍照，网红店开始转型了？',
+    summary:'"打卡经济"的流量红利退潮，以流量为导向的网红店模式面临转型压力。',
+    url:'https://www.xiaohongshu.com/explore/64c0eebc0000000012019a41?xsec_token=ABNxRV1w4UotA7DfTTEYxxwf7MOOvL0nXqg8w_nc9qlCs=&xsec_source=pc_user' },
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'后疫情时代，奢侈品在国内又掀"餐饮潮"？',
+    summary:'奢侈品牌密集进入餐饮领域，从快闪餐厅到正式开业，这波餐饮热潮背后的品牌逻辑。',
+    url:'https://www.xiaohongshu.com/explore/663f2abf000000001e030537?xsec_token=ABpRGykbH75QnzXExhvxWsOcM_Gx3SSnB_lS0jcXeyiqM=&xsec_source=pc_user' },
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'奢侈品扎堆办秀，深圳奢侈品零售发展如何？',
+    summary:'多个奢侈品牌选择深圳作为大秀举办地，折射出深圳高端零售市场崛起的深层逻辑。',
+    url:'https://www.xiaohongshu.com/explore/64b68ace0000000034017b1d?xsec_token=ABFAkH47xdAWC5ysQfol5-M-nysHsF3XviBhaAix5OVf4=&xsec_source=pc_user' },
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'每年以6%增长的美妆行业，机遇在哪？',
+    summary:'美妆行业在消费降级大背景下保持稳健增长，拆解背后的结构性机会与新兴赛道。',
+    url:'https://www.xiaohongshu.com/explore/64cd1f49000000000800c2c1?xsec_token=ABTYRiFt90WChKERyESMv63e8ISHk3O7zGdIP4_ikBhlc=&xsec_source=pc_user' },
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'跳出精英叙事，HH开始讲述"守护"故事',
+    summary:'爱马仕（Hermès）叙事策略转向：从精英身份象征到"守护"情感内核，品牌如何重构与消费者的情感连接。',
+    url:'https://www.xiaohongshu.com/explore/6a1fe5bc000000003502e09e?xsec_token=AB_-aZqy618DEYR_NYLf17k20Bjn9Y8GFldphYL0slHJU=&xsec_source=pc_user' },
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'掌握这六个知识点，看懂爱马仕新店的奥妙',
+    summary:'爱马仕新店背后的六个设计与品牌逻辑，读懂一个顶奢品牌如何用空间讲故事。',
+    url:'https://www.xiaohongshu.com/explore/69cf4c07000000001a024fd6?xsec_token=ABohzsrme-Tb1GvvhruYQrSk0PCNCbr7_F9MLTXZMSz7w=&xsec_source=pc_user' },
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'"老铺之年"到底有多离谱？',
+    summary:'盘点中国高端珠宝老铺扩张潮：从资本热度到开店速度，"老铺之年"究竟意味着什么？',
+    url:'https://www.xiaohongshu.com/explore/69c2372a000000001a027773?xsec_token=ABojs6xgSFQl0qewdvbDODblKH76G-Mm7kQxijpfWvmpU=&xsec_source=pc_user' },
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'帕玛强尼"五针表"，到底在忙什么？',
+    summary:'帕玛强尼（Parmigiani Fleurier）五针表背后的制表哲学，一枚腕表如何在功能之外完成美学表达。',
+    url:'https://www.xiaohongshu.com/explore/69e21869000000001a02e3ad?xsec_token=ABFrd77QGONEmc50TPFX-41_T_LkKixnOgf5bcqiZF-Bc=&xsec_source=pc_user' },
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'帝舵，不拼复杂，拼"顺眼"',
+    summary:'帝舵（Tudor）的市场策略：在顶级制表竞争中，用审美直觉和亲和力打出差异化。',
+    url:'https://www.xiaohongshu.com/explore/69e06ee1000000001a032dea?xsec_token=AB33m8r9xaPJAIuFqrAovjMDc9Ojr2Sl0uMQjDfrTBuwk=&xsec_source=pc_user' },
+  { cat:'社媒内容', plat:'xhs', platLabel:'小红书',
+    title:'卡地亚，男女通杀的造型腕表大师',
+    summary:'卡地亚（Cartier）腕表的性别无界策略：从设计语言到市场定位，如何成为最懂造型的顶级腕表品牌。',
+    url:'https://www.xiaohongshu.com/explore/69df45c9000000002301589a?xsec_token=ABml1P5ZS7wiffVH3bix4pIE1EFhB1FcBZjQMfPNPMmog=&xsec_source=pc_user' }
+];
+
+// Compute counts and update filter buttons
+const counts = { '全部': ARTICLES.length };
+ARTICLES.forEach(a => { counts[a.cat] = (counts[a.cat] || 0) + 1; });
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  const n = counts[btn.dataset.cat];
+  if (n !== undefined) btn.innerHTML += `<span class="filter-count">${n}</span>`;
+});
+
+// Render grid
+function renderGrid(cat) {
+  const list = cat === '全部' ? ARTICLES : ARTICLES.filter(a => a.cat === cat);
+  document.getElementById('grid').innerHTML = list.map(a => `
+    <a href="${a.url}" target="_blank" rel="noopener" class="card">
+      <div class="card-meta">
+        <span class="tag tag-${a.cat}">${a.cat}</span>
+        <span class="platform platform-${a.plat}">${a.platLabel}</span>
+      </div>
+      <div class="card-title">${a.title}</div>
+      <div class="card-summary">${a.summary}</div>
+      <div class="card-cta">阅读全文</div>
+    </a>`).join('');
+}
+
+// Filter handler
+document.getElementById('filterBar').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid(btn.dataset.cat);
+});
+
+renderGrid('全部');
+</script>
+
+</body>
+</html>
